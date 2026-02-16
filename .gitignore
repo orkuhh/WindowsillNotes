@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+.vs/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+Desktop.ini

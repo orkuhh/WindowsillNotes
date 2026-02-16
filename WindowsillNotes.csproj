@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22621</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <AppxGeneratePriEnabled>false</AppxGeneratePriEnabled>
+    <AppxGeneratePrisForPortableLibrariesEnabled>false</AppxGeneratePrisForPortableLibrariesEnabled>
+    <AppxGetPackagePropertiesEnabled>false</AppxGetPackagePropertiesEnabled>
+    <IncludeProjectPriFile>false</IncludeProjectPriFile>
+
+    <PackageId>WindowsillNotes</PackageId>
+    <Title>WindowsillNotes</Title>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="LICENSE.md" Pack="true" PackagePath="\" />
+    <None Include="CHANGELOGS.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="WindowSill.API" Version="0.9.13" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+      <None Include="$(OutputPath)Microsoft.Data.Sqlite.dll"
+        Pack="true"
+        PackagePath="lib\$(TargetFramework)\" />
+      <None Include="$(OutputPath)SQLitePCLRaw.batteries_v2.dll"
+        Pack="true"
+        PackagePath="lib\$(TargetFramework)\" />
+      <None Include="$(OutputPath)SQLitePCLRaw.core.dll"
+        Pack="true"
+        PackagePath="lib\$(TargetFramework)\" />
+      <None Include="$(OutputPath)SQLitePCLRaw.provider.e_sqlite3.dll"
+        Pack="true"
+        PackagePath="lib\$(TargetFramework)\" />
+      <None Include="$(NuGetPackageRoot)sqlitepclraw.lib.e_sqlite3\2.1.11\runtimes\win-x64\native\e_sqlite3.dll"
+        Pack="true"
+        PackagePath="lib\$(TargetFramework)\" />
+  </ItemGroup>
+
+    <Target Name="SyncCompileOutputs" AfterTargets="Compile">
+      <Copy SourceFiles="$(IntermediateOutputPath)$(AssemblyName).dll"
+            DestinationFiles="$(OutputPath)$(AssemblyName).dll"
+            OverwriteReadOnlyFiles="true"
+            Condition="Exists('$(IntermediateOutputPath)$(AssemblyName).dll')" />
+      <Copy SourceFiles="$(IntermediateOutputPath)$(AssemblyName).pdb"
+            DestinationFiles="$(OutputPath)$(AssemblyName).pdb"
+            OverwriteReadOnlyFiles="true"
+            Condition="Exists('$(IntermediateOutputPath)$(AssemblyName).pdb')" />
+    </Target>
+</Project>
